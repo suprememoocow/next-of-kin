@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Next of Kin form: demo</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: #f3f4f6;
+        color: #1f2937;
+      }
+      header, main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; }
+      header p { max-width: 48rem; }
+      main { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); align-items: start; }
+      section { border-radius: 16px; padding: 1.5rem; }
+      section h2 { margin-top: 0; }
+      code { background: rgba(0, 0, 0, 0.06); padding: 0.1em 0.3em; border-radius: 4px; }
+
+      /* Club 1: a trail running club. Light, green, rounded, with a serif heading font. */
+      #trail { background: #fbfaf5; border: 1px solid #e2dccb; }
+      #trail h2 { font-family: Georgia, serif; color: #24553a; }
+      #trail nok-form {
+        --nok-primary: #2e7d4f;
+        --nok-radius: 14px;
+        --nok-border: #d6cfb8;
+        --nok-input-bg: #fffef9;
+        --nok-heading-font-family: Georgia, serif;
+      }
+
+      /* Club 2: a cycling club. Dark theme, square corners, uppercase button via ::part(). */
+      #cycling { background: #111827; color: #e5e7eb; }
+      #cycling nok-form {
+        --nok-primary: #f59e0b;
+        --nok-primary-contrast: #111827;
+        --nok-text: #e5e7eb;
+        --nok-muted: #9ca3af;
+        --nok-border: #374151;
+        --nok-input-bg: #1f2937;
+        --nok-input-text: #f9fafb;
+        --nok-error: #f87171;
+        --nok-success: #34d399;
+        --nok-radius: 2px;
+        --nok-color-scheme: dark;
+      }
+      #cycling nok-form::part(button) { text-transform: uppercase; letter-spacing: 0.06em; }
+      #cycling nok-form::part(legend) { color: #f59e0b; }
+    </style>
+    <script type="module" src="/src/widget/index.ts"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Next of Kin form: demo</h1>
+      <p>
+        Two clubs embedding the same <code>&lt;nok-form&gt;</code> with different styling.
+        Submissions go to a local mock of the Apps Script backend (<code>/mock-exec</code>), which runs the real
+        server-side validation. See what was stored at <a href="/mock-exec/records">/mock-exec/records</a>.
+        Turnstile uses Cloudflare's always-pass test key.
+      </p>
+    </header>
+    <main>
+      <section id="trail">
+        <h2>Magaliesberg Trail Runners</h2>
+        <p>An informal club with no membership numbers (the default).</p>
+        <nok-form
+          endpoint="/mock-exec"
+          turnstile-sitekey="1x00000000000000000000AA"
+          club-name="Magaliesberg Trail Runners"
+          privacy-url="https://example.com/privacy"
+          contact-email="committee@example.com"
+        ></nok-form>
+      </section>
+      <section id="cycling">
+        <h2>Karoo Cycling Club</h2>
+        <p>Uses optional licence numbers, a dark theme and Turnstile's dark mode.</p>
+        <nok-form
+          endpoint="/mock-exec?memberNumber=optional"
+          turnstile-sitekey="1x00000000000000000000AA"
+          turnstile-theme="dark"
+          club-name="Karoo Cycling Club"
+          privacy-url="https://example.com/privacy"
+          contact-email="secretary@example.com"
+          member-number="optional"
+          member-number-label="Cycling SA licence number"
+          submit-label="Send"
+        ></nok-form>
+      </section>
+    </main>
+  </body>
+</html>

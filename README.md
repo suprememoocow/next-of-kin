@@ -92,3 +92,7 @@ Then create or update the web app deployment in the Apps Script editor (see the 
 ### Publishing
 
 On every push to `main`, CI runs the checks and publishes `dist/` to GitHub Pages. That hosts `nok-form.js`, `apps-script/Code.js` and `apps-script/appsscript.json`. Enable Pages with source **GitHub Actions** in the repository settings.
+
+## Licence
+
+[MIT](LICENSE)

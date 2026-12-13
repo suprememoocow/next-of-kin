@@ -6,7 +6,7 @@ import { copyFile, mkdir, readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 
 const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-const banner = `/*! next-of-kin v${pkg.version} */`;
+const banner = `/*! next-of-kin v${pkg.version} | MIT License */`;
 
 // Apps Script only discovers top-level function declarations, so each entry
 // point the platform or the custom menu calls gets a stub.

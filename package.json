@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Embeddable emergency-details form for South African activity clubs, backed by the club's own Google Sheet.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -27,8 +27,8 @@ Create the Sheet in a Google account that belongs to the **club**, not to a comm
 2. Open **Extensions → Apps Script**.
 3. Click the ⚙️ **Project Settings** cog and tick **Show "appsscript.json" manifest file in editor**.
 4. Go back to the **Editor** (`< >` icon):
-   - Open `appsscript.json` and replace its contents with [`appsscript.json`](https://suprememoocow.github.io/next-of-kin/apps-script/appsscript.json).
-   - Open `Code.gs` and replace its contents with [`Code.js`](https://suprememoocow.github.io/next-of-kin/apps-script/Code.js).
+   - Open `appsscript.json` and replace its contents with [`appsscript.json`](https://next-of-kin.newdigate.me/apps-script/appsscript.json).
+   - Open `Code.gs` and replace its contents with [`Code.js`](https://next-of-kin.newdigate.me/apps-script/Code.js).
    - Click 💾 **Save**.
 5. Close the Apps Script tab and **reload the Sheet**. After a few seconds a **Next of Kin** menu appears.
 
@@ -91,7 +91,7 @@ To check it works, open the Web app URL in your browser. You should see somethin
 Paste this where you want the form to appear, replacing each value:
 
 ```html
-<script src="https://suprememoocow.github.io/next-of-kin/nok-form.js" defer></script>
+<script src="https://next-of-kin.newdigate.me/nok-form.js" defer></script>
 
 <nok-form
   endpoint="https://script.google.com/macros/s/XXXXXXXX/exec"

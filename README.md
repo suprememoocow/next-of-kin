@@ -18,7 +18,7 @@ An emergency details form that small South African activity clubs (running, cycl
 4. [Privacy notice template](docs/privacy-notice-template.md).
 
 ```html
-<script src="https://suprememoocow.github.io/next-of-kin/nok-form.js" defer></script>
+<script src="https://next-of-kin.newdigate.me/nok-form.js" defer></script>
 <nok-form
   endpoint="https://script.google.com/macros/s/…/exec"
   turnstile-sitekey="0x4AAAA…"
